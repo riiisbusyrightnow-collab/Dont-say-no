@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>do you love me? ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Fredoka',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at top left,#ffd6f7 0%,transparent 40%),
+        radial-gradient(circle at top right,#c9b6ff 0%,transparent 40%),
+        radial-gradient(circle at bottom,#ffe7c8 0%,transparent 50%),
+        linear-gradient(135deg,#ffdaf4,#e8d2ff,#ffd6ec);
+
+    animation:bgFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgFloat{
+    from{filter:hue-rotate(0deg);}
+    to{filter:hue-rotate(15deg);}
+}
+
+.card{
+    position:relative;
+
+    width:700px;
+    max-width:90vw;
+
+    padding:50px;
+
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:2px solid rgba(255,255,255,.4);
+
+    border-radius:40px;
+
+    box-shadow:
+        0 0 50px rgba(255,192,203,.5),
+        0 0 100px rgba(255,255,255,.3);
+
+    text-align:center;
+}
+
+h1{
+    font-size:4rem;
+
+    background:linear-gradient(
+        90deg,
+        #ff6fc7,
+        #c792ff,
+        #ff9fd6
+    );
+
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#b25fa7;
+    font-size:1.2rem;
+    margin-bottom:35px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+    border-radius:999px;
+    font-size:1.3rem;
+    font-weight:600;
+}
+
+#yes{
+    padding:18px 55px;
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #ff8fd0,
+        #ff6bb8
+    );
+
+    box-shadow:
+        0 10px 30px rgba(255,105,180,.5),
+        0 0 40px rgba(255,182,193,.6);
+}
+
+#yes:hover{
+    transform:translateY(-5px) scale(1.08);
+}
+
+#no{
+    padding:18px 40px;
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #d7d2ff,
+        #b7a6ff
+    );
+
+    box-shadow:
+        0 10px 25px rgba(140,120,255,.4);
+}
+
+#text{
+    margin-top:25px;
+    color:#a25c9c;
+    font-size:1.1rem;
+}
+
+.sparkle{
+    position:absolute;
+    color:white;
+    font-size:22px;
+    animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.cloud{
+    position:fixed;
+    font-size:120px;
+    opacity:.25;
+    pointer-events:none;
+}
+
+.cloud1{
+    top:3%;
+    left:3%;
+}
+
+.cloud2{
+    bottom:3%;
+    right:3%;
+}
+
+.hearts{
+    position:fixed;
+    pointer-events:none;
+    animation:heartFloat 3s linear forwards;
+    font-size:28px;
+}
+
+@keyframes heartFloat{
+    from{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-180px) scale(1.8);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+
+<div class="card">
+
+    <div class="sparkle" style="top:20px;left:30px">✦</div>
+    <div class="sparkle" style="top:70px;right:60px">✧</div>
+    <div class="sparkle" style="bottom:40px;left:80px">♡</div>
+    <div class="sparkle" style="bottom:80px;right:50px">✦</div>
+
+    <h1>૮ ˶ᵔ ᵕ ᵔ˶ ა<br>do you love me? 💖</h1>
+
+    <p class="subtitle">
+        my heart's been waiting for your answer... 🥺💗
+    </p>
+
+    <div class="buttons">
+        <button id="yes">yes!! 💕</button>
+        <button id="no">no...</button>
+    </div>
+
+    <p id="text">choose wisely ♡</p>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const text = document.getElementById("text");
+
+let yesSize = 1;
+
+function moveButton(){
+
+    const x =
+        Math.random() *
+        (window.innerWidth - noBtn.offsetWidth);
+
+    const y =
+        Math.random() *
+        (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesSize += 0.15;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    const messages = [
+        "nuh uh 💀",
+        "try again bestie ✨",
+        "you missed 😭",
+        "be serious rn 💅",
+        "the answer is yes 🎀",
+        "stop chasing me 😔",
+        "you can't escape destiny 💖",
+        "caught lacking 😭"
+    ];
+
+    text.textContent =
+        messages[Math.floor(Math.random()*messages.length)];
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+
+yesBtn.addEventListener("click", () => {
+
+    text.innerHTML =
+        "YAYYYYYYY!!! 💖🎀🌸✨";
+
+    for(let i=0;i<40;i++){
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "hearts";
+
+        const emojis = [
+            "💖","💕","🌸","🎀",
+            "✨","💗","🩷"
+        ];
+
+        heart.innerHTML =
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+        heart.style.left =
+            Math.random()*window.innerWidth + "px";
+
+        heart.style.top =
+            Math.random()*window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        },3000);
+    }
+});
+</script>
+
+</body>
+</html>
